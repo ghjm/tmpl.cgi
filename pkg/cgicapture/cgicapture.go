@@ -63,7 +63,7 @@ func formatCGIOutput(crw *responseCapture) string {
 
 	// Print a content-type
 	if ctype := crw.header.Get("Content-Type"); ctype != "" {
-		out.WriteString(fmt.Sprintf("Content-Type: %s\r\n", ctype))
+		fmt.Fprintf(&out, "Content-Type: %s\r\n", ctype)
 	} else {
 		// Default to text/plain if not set
 		out.WriteString("Content-Type: text/plain\r\n")
